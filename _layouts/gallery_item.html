@@ -1,6 +1,5 @@
 ---
 layout: default
-scripts: [/assets/js/gallery-item.js]
 ---
 <header class="content-header">
   <h1 class="page-title"><a href="{{ '/gallery/' | relative_url }}">&lt;.. Gallery</a></h1>
@@ -9,8 +8,8 @@ scripts: [/assets/js/gallery-item.js]
   {%- assign w = page.image_width | default: 4 -%}
   {%- assign h = page.image_height | default: 3 %}
   <figure class="item-figure">
-    <div class="item-frame skeleton" id="item-frame" style="--w: {{ w }}; --h: {{ h }};">
-      <img id="item-main-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" width="{{ w }}" height="{{ h }}" onload="this.classList.add('is-loaded')">
+    <div class="item-frame skeleton" style="--w: {{ w }}; --h: {{ h }};">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" width="{{ w }}" height="{{ h }}" onload="this.classList.add('is-loaded')">
     </div>
   </figure>
   <h2 class="item-title">{{ page.title }}</h2>
@@ -20,14 +19,4 @@ scripts: [/assets/js/gallery-item.js]
     <p>{% if page.link and page.link != "" %}<a href="{{ page.link }}" target="_blank" rel="noopener">{{ page.link_text }}</a>{% else %}{{ page.link_text }}{% endif %}</p>
     {% endif %}
   </div>
-  {% if page.extra_images %}
-  <div class="item-extras" aria-label="More images">
-    <button type="button" class="extra-thumb skeleton is-active" data-src="{{ page.image | relative_url }}" data-w="{{ w }}" data-h="{{ h }}" style="--w: {{ w }}; --h: {{ h }};"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" width="{{ w }}" height="{{ h }}" loading="lazy" onload="this.classList.add('is-loaded')"></button>
-    {% for img in page.extra_images %}
-    {%- assign ew = img.width | default: 4 -%}
-    {%- assign eh = img.height | default: 3 %}
-    <button type="button" class="extra-thumb skeleton" data-src="{{ img.src | relative_url }}" data-w="{{ ew }}" data-h="{{ eh }}" style="--w: {{ ew }}; --h: {{ eh }};"><img src="{{ img.src | relative_url }}" alt="{{ img.alt | default: page.title }}" width="{{ ew }}" height="{{ eh }}" loading="lazy" onload="this.classList.add('is-loaded')"></button>
-    {% endfor %}
-  </div>
-  {% endif %}
 </div>

@@ -27,6 +27,5 @@
     </div>
     {% include footer.html %}
   </div>
-  {% if page.scripts %}{% for s in page.scripts %}<script src="{{ s | relative_url }}" defer></script>{% endfor %}{% endif %}
 </body>
 </html>

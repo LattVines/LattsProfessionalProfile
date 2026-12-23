@@ -360,35 +360,16 @@ h1, h2, p { margin: 0; font-weight: normal; }
   line-height: 1.5;
   text-align: justify;
 }
-.item-text p + p { margin-top: 1.5em; }
+.item-text p { margin-bottom: 1.5em; }
 .item-text code { font-size: .8em; }
 
-.item-extras {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  margin: 36px 20px 0;
-  padding-bottom: 8px;
-  scroll-snap-type: x proximity;
-}
-.extra-thumb {
-  flex: none;
-  padding: 0;
-  border: 3px solid transparent;
-  background: none;
-  cursor: pointer;
-  line-height: 0;
-  scroll-snap-align: start;
-}
-.extra-thumb img {
-  display: block;
-  height: 220px;
-  width: auto;
-  aspect-ratio: var(--w) / var(--h);
-  object-fit: cover;
-  transition: opacity .3s ease;
-}
-.extra-thumb.is-active { border-color: var(--gold); }
+/* Images placed in the text with {% include figure.html %}: stacked, vertical
+   scrolling only; tall screenshots are capped at 65% of the screen height */
+.item-text .item-figure { width: 100%; margin: 0 auto 1.5em; }
+.item-text .item-frame { --fig-max: 65vh; }
+@supports (height: 1dvh) { .item-text .item-frame { --fig-max: 65dvh; } }
+.item-figure figcaption { font-size: 15px; text-align: center; margin-top: 8px; line-height: 1.4; }
+.item-figure { flex-direction: column; align-items: center; }
 
 /* ---------- Skeleton loading placeholder ---------- */
 
@@ -455,8 +436,7 @@ h1, h2, p { margin: 0; font-weight: normal; }
   .gallery-tile { flex-basis: 100%; }
   .item-figure { width: 100%; }
   .item-frame { width: 100%; }
+  .item-text .item-frame { width: min(100%, calc(var(--fig-max) * var(--w) / var(--h))); }
   .item-title { font-size: 30px; margin-inline: 0; }
   .item-text { font-size: 19px; margin-inline: 0; text-align: left; }
-  .item-extras { margin-inline: 0; }
-  .extra-thumb img { height: 180px; }
 }

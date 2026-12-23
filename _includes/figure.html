@@ -1,0 +1,12 @@
+{%- comment -%}
+  Image placed inline in a gallery item's text. Usage in a _gallery/*.md file:
+  {% include figure.html src="/assets/images/gallery/x.jpg" alt="Description" width=1080 height=2400 %}
+  width/height = the image's pixel size; they reserve space while it loads. caption="..." is optional.
+{%- endcomment -%}
+{%- assign w = include.width | default: 4 -%}
+{%- assign h = include.height | default: 3 -%}
+<figure class="item-figure">
+  <div class="item-frame skeleton" style="--w: {{ w }}; --h: {{ h }};">
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" width="{{ w }}" height="{{ h }}" loading="lazy" onload="this.classList.add('is-loaded')">
+  </div>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
