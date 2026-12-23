@@ -21,6 +21,15 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Smooth crossfade between pages instead of a full reload flash
+   (Chrome, Edge, Safari; other browsers just load normally) */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 html, body {
   margin: 0;
   height: 100%;
