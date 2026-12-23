@@ -17,19 +17,7 @@
   --contact-font: clamp(16px, 1.04vw, 20px);
   --content-right: clamp(50px, 5.7vw, 110px);
   --font: Verdana, "DejaVu Sans", Geneva, sans-serif;
-  /* 1px dark grey outline for white text (8 offset shadows = solid ring) */
-  --outline-color: #2b2b2b;
-  --text-outline:
-    -1px -1px 0 var(--outline-color),  0 -1px 0 var(--outline-color),  1px -1px 0 var(--outline-color),
-    -1px  0   0 var(--outline-color),                                    1px  0   0 var(--outline-color),
-    -1px  1px 0 var(--outline-color),  0  1px 0 var(--outline-color),  1px  1px 0 var(--outline-color);
 }
-
-/* White text gets the outline (footer asterisks excluded) */
-.text-light,
-.site-nav,
-.contact--stacked .contact-label,
-.gallery-intro { text-shadow: var(--text-outline); }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -172,8 +160,7 @@ a { color: inherit; }
 .contact--inline { justify-content: center; gap: 24px; margin: 56px 0 40px; }
 
 .contact-label { font-size: 20px; }
-.contact--stacked .contact-label { color: var(--text-light); }
-.contact--inline .contact-label { color: var(--text-dark); }
+.contact-label { color: var(--text-dark); }
 
 .contact-btn {
   display: inline-block;
@@ -280,8 +267,6 @@ h1, h2, p { margin: 0; font-weight: normal; }
 }
 .service-icon svg { width: 100%; height: 100%; display: block; }
 .services p { font-size: 18px; line-height: 1.33; letter-spacing: .2px; }
-.text-dark { color: var(--text-dark); }
-.text-light { color: var(--text-light); }
 
 /* ---------- Technical ---------- */
 
@@ -296,7 +281,7 @@ h1, h2, p { margin: 0; font-weight: normal; }
 /* ---------- Gallery ---------- */
 
 .gallery-intro {
-  color: var(--text-light);
+  color: var(--text-dark);
   font-size: 18px;
   margin: 24px 0 0;
 }

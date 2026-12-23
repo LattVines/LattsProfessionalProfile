@@ -14,7 +14,7 @@ sidebar: true
     {% for s in site.data.services %}
     <li>
       <span class="service-icon">{% include icons/{{ s.icon }}.svg %}</span>
-      <p><span class="text-dark">{{ s.lead }}</span> <span class="text-light">{{ s.detail }}</span></p>
+      <p>{{ s.lead }} {{ s.detail }}</p>
     </li>
     {% endfor %}
   </ul>

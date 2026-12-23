@@ -1,6 +1,6 @@
 # "What I Can Help With" list on the home page.
 # icon: file name in _includes/icons (without .svg)
-# lead: dark grey text   detail: white text
+# lead + detail are shown together as one paragraph
 - icon: view_in_ar
   lead: "Apps & Interactive Experiences: Mobile apps, games, and augmented reality, from concept to app store."
   detail: "I've published 20+ apps across iOS and Android."
