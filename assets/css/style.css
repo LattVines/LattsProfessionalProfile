@@ -62,7 +62,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #3b6fb6 url("../images/background.jpg") center / cover no-repeat;
+  background: #3b6fb6 url("../images/background-noised.jpg") center / cover no-repeat;
 }
 
 a { color: inherit; }
