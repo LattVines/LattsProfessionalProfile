@@ -16,7 +16,10 @@
     });
     window.revealImg = function (img) {
       var wait = Math.max(0, window.SKELETON_MIN_MS - (performance.now() - window.skeletonStart));
-      setTimeout(function () { img.classList.add("is-loaded"); }, wait);
+      setTimeout(function () {
+        var box = img.closest(".skeleton");
+        if (box) box.classList.add("is-loaded");
+      }, wait);
     };
   </script>
   <link rel="preload" as="image" href="{{ '/assets/images/background.jpg' | relative_url }}">

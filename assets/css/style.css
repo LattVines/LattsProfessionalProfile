@@ -373,23 +373,32 @@ h1, h2, p { margin: 0; font-weight: normal; }
 
 /* ---------- Skeleton loading placeholder ---------- */
 
-.skeleton {
+/* The shimmer is a layer on top of the image. When the image is ready, the
+   shimmer fades out while the image fades in underneath: a crossfade.
+   (Only with JS on, so images can never stay hidden.) */
+.skeleton { position: relative; }
+.js .skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background: linear-gradient(100deg,
     rgba(255, 255, 255, .18) 30%,
     rgba(255, 255, 255, .40) 50%,
     rgba(255, 255, 255, .18) 70%);
   background-size: 300% 100%;
   animation: skeleton-shimmer 1.4s linear infinite;
+  transition: opacity .5s ease, visibility 0s linear .5s;
 }
-.skeleton:has(img.is-loaded) { animation: none; background: none; }
+.js .skeleton.is-loaded::after { opacity: 0; visibility: hidden; }
 @keyframes skeleton-shimmer {
   from { background-position: 100% 0; }
   to   { background-position: 0 0; }
 }
-/* Images fade in once loaded (only when JS is on, so images never stay hidden) */
-.js .skeleton img:not(.is-loaded) { opacity: 0; }
+.skeleton img { transition: opacity .5s ease, transform .2s ease, box-shadow .2s ease; }
+.js .skeleton:not(.is-loaded) img { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
+  .js .skeleton::after { animation: none; }
 }
 
 /* ---------- Narrow screens (first pass — to be refined) ---------- */
