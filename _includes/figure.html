@@ -7,6 +7,6 @@
 {%- assign h = include.height | default: 3 -%}
 <figure class="item-figure">
   <div class="item-frame skeleton" style="--w: {{ w }}; --h: {{ h }};">
-    <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" width="{{ w }}" height="{{ h }}" loading="lazy" onload="this.classList.add('is-loaded')">
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" width="{{ w }}" height="{{ h }}" loading="lazy" onload="revealImg(this)">
   </div>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
 </figure>

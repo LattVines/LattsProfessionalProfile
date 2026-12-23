@@ -9,7 +9,7 @@ layout: default
   {%- assign h = page.image_height | default: 3 %}
   <figure class="item-figure">
     <div class="item-frame skeleton" style="--w: {{ w }}; --h: {{ h }};">
-      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" width="{{ w }}" height="{{ h }}" onload="this.classList.add('is-loaded')">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" width="{{ w }}" height="{{ h }}" onload="revealImg(this)">
     </div>
   </figure>
   <h2 class="item-title">{{ page.title }}</h2>

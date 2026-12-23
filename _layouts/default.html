@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.author }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Skeleton placeholders show for at least SKELETON_MIN_MS before an image fades in
+    window.SKELETON_MIN_MS = 100;
+    window.skeletonStart = performance.now();
+    window.revealImg = function (img) {
+      var wait = Math.max(0, window.SKELETON_MIN_MS - (performance.now() - window.skeletonStart));
+      setTimeout(function () { img.classList.add("is-loaded"); }, wait);
+    };
+  </script>
   <link rel="preload" as="image" href="{{ '/assets/images/background.jpg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>

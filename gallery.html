@@ -16,7 +16,7 @@ permalink: /gallery/
       {%- assign w = item.image_width | default: 4 -%}
       {%- assign h = item.image_height | default: 3 %}
       <a class="skeleton" href="{{ item.url | relative_url }}" style="--w: {{ w }}; --h: {{ h }};">
-        <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" width="{{ w }}" height="{{ h }}" onload="this.classList.add('is-loaded')">
+        <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" width="{{ w }}" height="{{ h }}" onload="revealImg(this)">
       </a>
     </li>
     {% endfor %}
