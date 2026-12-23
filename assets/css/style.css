@@ -35,7 +35,10 @@
     background-color: rgba(255, 255, 255, 0);
   }
 }
-.panel { animation: panel-frost .5s ease-out .2s backwards; }
+/* Touch devices only (phones/tablets); desktops keep the frost from the start */
+@media (hover: none) and (pointer: coarse) {
+  .panel { animation: panel-frost .5s ease-out .2s backwards; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
