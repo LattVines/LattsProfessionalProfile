@@ -6,7 +6,7 @@ url: "https://lattvines.github.io"
 
 # Paste your Google Form link here when it's ready.
 # Every "Contact Me" button on the site uses this value.
-contact_form_url: ""
+contact_form_url: "https://forms.gle/fG3NjQhbTxYZqtsj9"
 
 markdown: kramdown
 
