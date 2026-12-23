@@ -1,0 +1,358 @@
+/* ==========================================================
+   Latts Professional Profile
+   ========================================================== */
+
+:root {
+  --gold: #f6c817;
+  --gold-border: #f2b11f;
+  --text-dark: #2b2b2b;
+  --text-light: #ffffff;
+  --panel-tint: rgba(255, 255, 255, 0.07);
+  --panel-blur: 14px;
+  --panel-top: 66px;
+  --panel-width: 1020px;
+  --sidebar-width: 270px;
+  --font: Verdana, "DejaVu Sans", Geneva, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-dark);
+  overflow: hidden;
+}
+
+/* Fixed background on its own layer (works on iOS, unlike background-attachment: fixed) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #3b6fb6 url("../images/background.jpg") center / cover no-repeat;
+}
+
+a { color: inherit; }
+
+/* ---------- Panel ---------- */
+
+.panel {
+  position: relative;
+  width: min(var(--panel-width), 100% - 2rem);
+  height: calc(100vh - var(--panel-top));
+  height: calc(100dvh - var(--panel-top));
+  margin: var(--panel-top) auto 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-tint);
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  backdrop-filter: blur(var(--panel-blur));
+  border-radius: 4px 4px 0 0;
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.panel-footer {
+  flex: none;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--text-light);
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1;
+  padding: 0 6px 6px;
+  user-select: none;
+}
+
+/* ---------- Nav ---------- */
+
+.site-nav {
+  position: absolute;
+  top: 18px;
+  right: 36px;
+  z-index: 2;
+  color: var(--text-light);
+  font-size: 20px;
+}
+.site-nav a { text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+
+/* ---------- Sidebar (profile + contact) ---------- */
+
+.sidebar {
+  position: relative;
+  flex: none;
+  width: var(--sidebar-width);
+  padding-top: 215px;
+  display: flex;
+  justify-content: center;
+}
+
+.profile {
+  position: absolute;
+  top: calc(-1 * var(--panel-top) + 40px);
+  left: -14px;
+  width: 215px;
+  height: 215px;
+  border-radius: 50%;
+  border: 5px solid var(--gold-border);
+  overflow: hidden;
+  display: block;
+}
+.profile img {
+  /* The source PNG has a few px of transparent margin; scale past it so the border sits flush */
+  display: block;
+  width: 112%;
+  height: 112%;
+  margin: -6%;
+  object-fit: cover;
+}
+
+/* ---------- Contact ---------- */
+
+.contact { display: flex; align-items: center; gap: 12px; }
+.contact--stacked { flex-direction: column; align-self: flex-start; }
+.contact--inline { justify-content: center; gap: 24px; margin: 56px 0 40px; }
+
+.contact-label { font-size: 20px; }
+.contact--stacked .contact-label { color: var(--text-light); }
+.contact--inline .contact-label { color: var(--text-dark); }
+
+.contact-btn {
+  display: inline-block;
+  min-width: 184px;
+  padding: 8px 20px;
+  background: #fff;
+  color: #111;
+  font-size: 20px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.contact-btn:hover, .contact-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+}
+
+/* ---------- Main content column ---------- */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 50px 110px 0 0;
+}
+.panel:not(.has-sidebar) .content { padding: 26px 40px 0 32px; }
+
+.content-header { flex: none; }
+
+/* Only this region scrolls; scrollbar hidden */
+.scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 24px;
+  outline: none;
+}
+.scroll-area::-webkit-scrollbar { display: none; }
+
+h1, h2, p { margin: 0; font-weight: normal; }
+
+.name, .page-title {
+  color: var(--gold);
+  font-size: 50px;
+  line-height: 1.2;
+}
+.page-title a { text-decoration: none; }
+.page-title a:hover, .page-title a:focus-visible { text-decoration: underline; }
+
+.role {
+  color: var(--gold);
+  font-size: 30px;
+  margin-top: 16px;
+}
+
+.intro {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 22px 0 36px;
+  letter-spacing: .2px;
+}
+
+.section-heading {
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+
+/* ---------- Home: services ---------- */
+
+.services { list-style: none; margin: 0; padding: 0; }
+.services li {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 36px;
+}
+.service-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-left: 8px;
+  color: #e3e3e3;
+}
+.service-icon svg { width: 100%; height: 100%; display: block; }
+.services p { font-size: 18px; line-height: 1.33; letter-spacing: .2px; }
+.text-dark { color: var(--text-dark); }
+.text-light { color: var(--text-light); }
+
+/* ---------- Technical ---------- */
+
+.content-header .page-title + * { margin-top: 0; }
+.technical h2 {
+  color: var(--gold);
+  font-size: 25px;
+  margin: 30px 0 8px;
+}
+.technical h2:first-child { margin-top: 18px; }
+.technical p { font-size: 18px; line-height: 1.33; letter-spacing: .2px; }
+
+/* ---------- Gallery ---------- */
+
+.gallery-intro {
+  color: var(--text-light);
+  font-size: 18px;
+  margin: 36px 0 50px;
+}
+
+.gallery-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;   /* odd items fall to the right */
+  align-items: center;
+  gap: 40px 24px;
+}
+.gallery-tile {
+  flex: 0 0 calc(50% - 12px);
+  display: flex;
+  justify-content: center;
+}
+.gallery-tile a { display: block; line-height: 0; }
+.gallery-tile img {
+  max-width: 100%;
+  max-height: 340px;
+  height: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.gallery-tile a:hover img, .gallery-tile a:focus-visible img {
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+
+/* ---------- Gallery item (focus view) ---------- */
+
+.section-gallery .content-header { margin-bottom: 40px; }
+
+.item-figure {
+  flex: none;
+  margin: 0 auto 30px;
+  width: calc(100% - 40px);
+  display: flex;
+  justify-content: center;
+}
+.item-figure img {
+  max-width: 100%;
+  max-height: 45vh;
+  max-height: 45dvh;
+  object-fit: contain;
+}
+
+.item-title {
+  color: var(--gold);
+  font-size: 40px;
+  margin: 0 20px 24px;
+}
+.item-text {
+  margin: 0 20px;
+  font-size: 26px;
+  line-height: 1.5;
+  text-align: justify;
+}
+.item-text p + p { margin-top: 1.5em; }
+.item-text code { font-size: .8em; }
+
+.item-extras {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  margin: 36px 20px 0;
+  padding-bottom: 8px;
+  scroll-snap-type: x proximity;
+}
+.extra-thumb {
+  flex: none;
+  padding: 0;
+  border: 3px solid transparent;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+  scroll-snap-align: start;
+}
+.extra-thumb img { height: 220px; width: auto; display: block; }
+.extra-thumb.is-active { border-color: var(--gold); }
+
+/* ---------- Narrow screens (first pass — to be refined) ---------- */
+
+@media (max-width: 860px) {
+  :root { --panel-top: 24px; }
+
+  .panel { width: calc(100% - 1rem); }
+  .panel-body { flex-direction: column; overflow-y: auto; scrollbar-width: none; }
+  .panel-body::-webkit-scrollbar { display: none; }
+
+  .sidebar {
+    width: 100%;
+    padding: 20px 20px 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+  .profile { position: static; width: 120px; height: 120px; flex: none; border-width: 4px; }
+  .contact--stacked { align-self: center; }
+
+  .content,
+  .panel:not(.has-sidebar) .content { padding: 24px 20px 0; }
+  .panel.has-sidebar .content { padding-top: 16px; }
+  .scroll-area { overflow: visible; flex: none; }
+
+  .site-nav { top: 12px; right: 16px; font-size: 18px; }
+
+  .name, .page-title { font-size: 38px; }
+  .role { font-size: 24px; }
+  .intro { font-size: 18px; }
+
+  .gallery-tile { flex-basis: 100%; }
+  .item-figure { width: 100%; }
+  .item-figure img { max-height: none; }
+  .item-title { font-size: 30px; margin-inline: 0; }
+  .item-text { font-size: 19px; margin-inline: 0; text-align: left; }
+  .item-extras { margin-inline: 0; }
+  .extra-thumb img { height: 180px; }
+}

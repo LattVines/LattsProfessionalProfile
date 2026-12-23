@@ -1,0 +1,6 @@
+{%- assign s = include.section | default: "home" -%}
+<nav class="site-nav" aria-label="Site">
+  {%- if s == "technical" -%}<a href="{{ '/' | relative_url }}">home</a>{%- else -%}<a href="{{ '/technical/' | relative_url }}">technical</a>{%- endif %}
+  <span aria-hidden="true">|</span>
+  {% if s == "gallery" -%}<a href="{{ '/' | relative_url }}">home</a>{%- else -%}<a href="{{ '/gallery/' | relative_url }}">gallery</a>{%- endif -%}
+</nav>

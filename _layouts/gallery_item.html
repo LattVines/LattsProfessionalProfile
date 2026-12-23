@@ -1,0 +1,27 @@
+---
+layout: default
+scripts: [/assets/js/gallery-item.js]
+---
+<header class="content-header">
+  <h1 class="page-title"><a href="{{ '/gallery/' | relative_url }}">&lt;.. Gallery</a></h1>
+</header>
+<figure class="item-figure">
+  <img id="item-main-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
+</figure>
+<div class="scroll-area" tabindex="0">
+  <h2 class="item-title">{{ page.title }}</h2>
+  <div class="item-text">
+    {{ content }}
+    {% if page.link_text %}
+    <p>{% if page.link and page.link != "" %}<a href="{{ page.link }}" target="_blank" rel="noopener">{{ page.link_text }}</a>{% else %}{{ page.link_text }}{% endif %}</p>
+    {% endif %}
+  </div>
+  {% if page.extra_images %}
+  <div class="item-extras" aria-label="More images">
+    <button type="button" class="extra-thumb is-active" data-src="{{ page.image | relative_url }}"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" loading="lazy"></button>
+    {% for img in page.extra_images %}
+    <button type="button" class="extra-thumb" data-src="{{ img.src | relative_url }}"><img src="{{ img.src | relative_url }}" alt="{{ img.alt | default: page.title }}" loading="lazy"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,15 @@
+# "What I Can Help With" list on the home page.
+# icon: file name in _includes/icons (without .svg)
+# lead: dark grey text   detail: white text
+- icon: view_in_ar
+  lead: "Apps & Interactive Experiences: Mobile apps, games, and augmented reality, from concept to app store."
+  detail: "I've published 20+ apps across iOS and Android."
+- icon: code
+  lead: "Software & Automation: Custom tools that save time and connect your systems."
+  detail: "I've automated inventory for a small publisher and built features for a cloud data platform."
+- icon: photo
+  lead: "Digital Art & Web Design: Original artwork, website styling, online stores, and creative HUMAN writing."
+  detail: "An experienced designer and artist, I've styled professional websites, designed Kickstarter graphics, and written for a tabletop game publisher."
+- icon: support_agent
+  lead: "IT & Tech Support: Setup, troubleshooting, and guidance."
+  detail: "I have extensive experience deploying and troubleshooting technology, from hardware and networks to software, APIs, and writing documentation."

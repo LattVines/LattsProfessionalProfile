@@ -1,0 +1,22 @@
+---
+layout: default
+title: Gallery
+section: gallery
+permalink: /gallery/
+---
+<header class="content-header">
+  <h1 class="page-title">Gallery</h1>
+  <p class="gallery-intro">Some of my projects and art.</p>
+</header>
+<div class="scroll-area" tabindex="0">
+  <ul class="gallery-grid">
+    {% assign items = site.gallery | sort: "order" %}
+    {% for item in items %}
+    <li class="gallery-tile">
+      <a href="{{ item.url | relative_url }}">
+        <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

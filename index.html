@@ -1,0 +1,22 @@
+---
+layout: default
+section: home
+sidebar: true
+---
+<header class="content-header">
+  <h1 class="name">Latt Vines</h1>
+  <p class="role">Creative Technologist</p>
+  <p class="intro">I help people solve problems with technology. For more than 10 years I've built apps, automated tedious work, managed systems, and created digital content. If you have an idea you're not sure how to start, let's talk.</p>
+</header>
+<div class="scroll-area" tabindex="0">
+  <h2 class="section-heading">What I Can Help With</h2>
+  <ul class="services">
+    {% for s in site.data.services %}
+    <li>
+      <span class="service-icon">{% include icons/{{ s.icon }}.svg %}</span>
+      <p><span class="text-dark">{{ s.lead }}</span> <span class="text-light">{{ s.detail }}</span></p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% include contact.html variant="inline" label="Let's Talk //" %}
+</div>

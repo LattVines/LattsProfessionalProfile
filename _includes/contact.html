@@ -1,0 +1,4 @@
+<div class="contact contact--{{ include.variant | default: 'stacked' }}">
+  <span class="contact-label">{{ include.label | default: "Let's talk! //" }}</span>
+  <a class="contact-btn" href="{% if site.contact_form_url != '' %}{{ site.contact_form_url }}{% else %}#{% endif %}" target="_blank" rel="noopener">Contact Me</a>
+</div>

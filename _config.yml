@@ -1,0 +1,27 @@
+title: Latts Professional Profile
+author: Latt Vines
+description: Latt Vines — Creative Technologist
+baseurl: "/LattsProfessionalProfile"
+url: "https://lattvines.github.io"
+
+# Paste your Google Form link here when it's ready.
+# Every "Contact Me" button on the site uses this value.
+contact_form_url: ""
+
+markdown: kramdown
+
+collections:
+  gallery:
+    output: true
+    permalink: /gallery/:name/
+
+defaults:
+  - scope: { path: "", type: gallery }
+    values: { layout: gallery_item, section: gallery }
+
+exclude:
+  - materials_examples
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
