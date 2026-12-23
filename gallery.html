@@ -13,8 +13,10 @@ permalink: /gallery/
     {% assign items = site.gallery | sort: "order" %}
     {% for item in items %}
     <li class="gallery-tile">
-      <a href="{{ item.url | relative_url }}">
-        <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+      {%- assign w = item.image_width | default: 4 -%}
+      {%- assign h = item.image_height | default: 3 %}
+      <a class="skeleton" href="{{ item.url | relative_url }}" style="--w: {{ w }}; --h: {{ h }};">
+        <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" width="{{ w }}" height="{{ h }}" onload="this.classList.add('is-loaded')">
       </a>
     </li>
     {% endfor %}

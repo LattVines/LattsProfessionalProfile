@@ -17,7 +17,19 @@
   --contact-font: clamp(16px, 1.04vw, 20px);
   --content-right: clamp(50px, 5.7vw, 110px);
   --font: Verdana, "DejaVu Sans", Geneva, sans-serif;
+  /* 1px dark grey outline for white text (8 offset shadows = solid ring) */
+  --outline-color: #2b2b2b;
+  --text-outline:
+    -1px -1px 0 var(--outline-color),  0 -1px 0 var(--outline-color),  1px -1px 0 var(--outline-color),
+    -1px  0   0 var(--outline-color),                                    1px  0   0 var(--outline-color),
+    -1px  1px 0 var(--outline-color),  0  1px 0 var(--outline-color),  1px  1px 0 var(--outline-color);
 }
+
+/* White text gets the outline (footer asterisks excluded) */
+.text-light,
+.site-nav,
+.contact--stacked .contact-label,
+.gallery-intro { text-shadow: var(--text-outline); }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -304,13 +316,21 @@ h1, h2, p { margin: 0; font-weight: normal; }
   display: flex;
   justify-content: center;
 }
-.gallery-tile a { display: block; line-height: 0; }
+/* Tile box is sized from the image's width/height (set in _gallery/*.md),
+   so space is reserved before the image downloads: no layout jump */
+.gallery-tile a {
+  display: block;
+  line-height: 0;
+  width: min(100%, calc(340px * var(--w) / var(--h)));
+  aspect-ratio: var(--w) / var(--h);
+}
 .gallery-tile img {
-  max-width: 100%;
-  max-height: 340px;
-  height: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .3s ease;
 }
 .gallery-tile a:hover img, .gallery-tile a:focus-visible img {
   transform: scale(1.02);
@@ -329,11 +349,19 @@ h1, h2, p { margin: 0; font-weight: normal; }
   display: flex;
   justify-content: center;
 }
-.item-figure img {
-  max-width: 100%;
-  max-height: 45vh;
-  max-height: 45dvh;
+.item-frame {
+  --fig-max: 45vh;
+  width: min(100%, calc(var(--fig-max) * var(--w) / var(--h)));
+  aspect-ratio: var(--w) / var(--h);
+  line-height: 0;
+}
+@supports (height: 1dvh) { .item-frame { --fig-max: 45dvh; } }
+.item-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  transition: opacity .3s ease;
 }
 
 .item-title {
@@ -367,8 +395,36 @@ h1, h2, p { margin: 0; font-weight: normal; }
   line-height: 0;
   scroll-snap-align: start;
 }
-.extra-thumb img { height: 220px; width: auto; display: block; }
+.extra-thumb img {
+  display: block;
+  height: 220px;
+  width: auto;
+  aspect-ratio: var(--w) / var(--h);
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
 .extra-thumb.is-active { border-color: var(--gold); }
+
+/* ---------- Skeleton loading placeholder ---------- */
+
+.skeleton {
+  background: linear-gradient(100deg,
+    rgba(255, 255, 255, .18) 30%,
+    rgba(255, 255, 255, .40) 50%,
+    rgba(255, 255, 255, .18) 70%);
+  background-size: 300% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+.skeleton:has(img.is-loaded) { animation: none; background: none; }
+@keyframes skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
+}
+/* Images fade in once loaded (only when JS is on, so images never stay hidden) */
+.js .skeleton img:not(.is-loaded) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
 
 /* ---------- Narrow screens (first pass — to be refined) ---------- */
 
@@ -413,7 +469,7 @@ h1, h2, p { margin: 0; font-weight: normal; }
 
   .gallery-tile { flex-basis: 100%; }
   .item-figure { width: 100%; }
-  .item-figure img { max-height: none; }
+  .item-frame { width: 100%; }
   .item-title { font-size: 30px; margin-inline: 0; }
   .item-text { font-size: 19px; margin-inline: 0; text-align: left; }
   .item-extras { margin-inline: 0; }

@@ -14,3 +14,4 @@ Jekyll site, built and deployed to GitHub Pages by `.github/workflows/jekyll.yml
 | Styles | `assets/css/style.css` |
 
 To add a gallery item, copy one of the files in `_gallery/`, change the front matter, and put its image in `assets/images/gallery/`.
+Set `image_width` and `image_height` to the image's pixel size (and `width`/`height` on any `extra_images`). They reserve the image's space while it loads so the page doesn't jump. On a Mac, `sips -g pixelWidth -g pixelHeight <file>` prints them.
