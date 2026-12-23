@@ -8,8 +8,12 @@
   <script>
     document.documentElement.classList.add("js");
     // Skeleton placeholders show for at least SKELETON_MIN_MS before an image fades in
-    window.SKELETON_MIN_MS = 100;
+    window.SKELETON_MIN_MS = 400;
     window.skeletonStart = performance.now();
+    // Restart the clock once the page is actually on screen, so the time isn't used up while the page is still loading
+    document.addEventListener("DOMContentLoaded", function () {
+      requestAnimationFrame(function () { window.skeletonStart = performance.now(); });
+    });
     window.revealImg = function (img) {
       var wait = Math.max(0, window.SKELETON_MIN_MS - (performance.now() - window.skeletonStart));
       setTimeout(function () { img.classList.add("is-loaded"); }, wait);
