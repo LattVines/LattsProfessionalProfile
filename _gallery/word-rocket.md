@@ -5,17 +5,13 @@ image: /assets/images/gallery/word-rocket.jpg
 image_width: 1024
 image_height: 500
 image_alt: "Word Rocket logo"
-link: ""            # paste a URL here to turn the line below into a link
-link_text: "Read more about it here."
+link: ""      
+link_text: ""
 ---
-Placeholder description. Edit this text in `_gallery/word-rocket.md`.
+The now unpublished Word Rocket. A mobile app word game made with one other developer friend. The art style, game design, much of the coding were by me -- though it was very much a team effort to make a polished game with online match making for player versus player multiplayer games. The game involved finding words in a grid of letters and earning bonus time based on word length. The score was converted into fuel for a rocket that would launch only if a player reached at least 10K points, and once this score was reached the player would be presented with an option to launch attacks on their adversary that would briefly impede their game session (like splotches of oil on the screen).
 
 {% include figure.html src="/assets/images/gallery/word-rocket/screen-0.jpg" alt="Word Rocket screenshot" width=540 height=1200 %}
 
-Placeholder text between images.
-
 {% include figure.html src="/assets/images/gallery/word-rocket/screen-3.jpg" alt="Word Rocket screenshot" width=540 height=1200 %}
-
-Placeholder text between images.
 
 {% include figure.html src="/assets/images/gallery/word-rocket/screen-4.jpg" alt="Word Rocket screenshot" width=540 height=1200 %}
