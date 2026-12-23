@@ -10,8 +10,12 @@
   --panel-tint: rgba(255, 255, 255, 0.07);
   --panel-blur: 14px;
   --panel-top: 66px;
-  --panel-width: 1020px;
-  --sidebar-width: 270px;
+  /* These scale with the browser width: full mockup size at 1920px wide, smaller on laptops */
+  --panel-width: clamp(760px, 56vw, 1020px);
+  --sidebar-width: clamp(200px, 14vw, 270px);
+  --profile-size: clamp(150px, 11.2vw, 215px);
+  --contact-font: clamp(16px, 1.04vw, 20px);
+  --content-right: clamp(50px, 5.7vw, 110px);
   --font: Verdana, "DejaVu Sans", Geneva, sans-serif;
 }
 
@@ -92,17 +96,25 @@ a { color: inherit; }
   position: relative;
   flex: none;
   width: var(--sidebar-width);
-  padding-top: 215px;
+  padding-top: calc(var(--profile-size) + 4px);
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+}
+/* Same width/offset as the profile image so the contact block centers under it */
+.sidebar .contact--stacked { width: var(--profile-size); margin-left: -14px; gap: 10px; }
+.sidebar .contact-label { font-size: var(--contact-font); }
+.sidebar .contact-btn {
+  font-size: var(--contact-font);
+  min-width: calc(var(--profile-size) * 0.8);
+  padding: 6px 16px;
 }
 
 .profile {
   position: absolute;
   top: calc(-1 * var(--panel-top) + 40px);
   left: -14px;
-  width: 215px;
-  height: 215px;
+  width: var(--profile-size);
+  height: var(--profile-size);
   border-radius: 50%;
   border: 5px solid var(--gold-border);
   overflow: hidden;
@@ -151,7 +163,7 @@ a { color: inherit; }
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 50px 110px 0 0;
+  padding: 50px var(--content-right) 0 0;
 }
 .panel:not(.has-sidebar) .content { padding: 26px 40px 0 32px; }
 
@@ -168,6 +180,22 @@ a { color: inherit; }
   outline: none;
 }
 .scroll-area::-webkit-scrollbar { display: none; }
+
+/* Sidebar pages (home, technical): the whole content column scrolls, name included.
+   It starts just below the nav, and the top 16px fades out so text disappears
+   before it reaches "technical | gallery". */
+.has-sidebar .content {
+  display: block;
+  margin-top: 44px;
+  padding-top: 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+}
+.has-sidebar .content::-webkit-scrollbar { display: none; }
+.has-sidebar .scroll-area { overflow: visible; }
 
 h1, h2, p { margin: 0; font-weight: normal; }
 
@@ -221,7 +249,6 @@ h1, h2, p { margin: 0; font-weight: normal; }
 
 /* ---------- Technical ---------- */
 
-.content-header .page-title + * { margin-top: 0; }
 .technical h2 {
   color: var(--gold);
   font-size: 25px;
@@ -235,7 +262,7 @@ h1, h2, p { margin: 0; font-weight: normal; }
 .gallery-intro {
   color: var(--text-light);
   font-size: 18px;
-  margin: 36px 0 50px;
+  margin: 24px 0 0;
 }
 
 .gallery-grid {
@@ -268,7 +295,8 @@ h1, h2, p { margin: 0; font-weight: normal; }
 
 /* ---------- Gallery item (focus view) ---------- */
 
-.section-gallery .content-header { margin-bottom: 40px; }
+.section-gallery .content-header { margin-bottom: 30px; }
+.section-gallery .page-title { font-size: 32px; }
 
 .item-figure {
   flex: none;
@@ -286,12 +314,12 @@ h1, h2, p { margin: 0; font-weight: normal; }
 
 .item-title {
   color: var(--gold);
-  font-size: 40px;
-  margin: 0 20px 24px;
+  font-size: 28px;
+  margin: 0 20px 16px;
 }
 .item-text {
   margin: 0 20px;
-  font-size: 26px;
+  font-size: 18px;
   line-height: 1.5;
   text-align: justify;
 }
@@ -336,6 +364,8 @@ h1, h2, p { margin: 0; font-weight: normal; }
   }
   .profile { position: static; width: 120px; height: 120px; flex: none; border-width: 4px; }
   .contact--stacked { align-self: center; }
+  .sidebar .contact--stacked { width: auto; margin-left: 0; }
+  .has-sidebar .content { margin-top: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 
   .content,
   .panel:not(.has-sidebar) .content { padding: 24px 20px 0; }

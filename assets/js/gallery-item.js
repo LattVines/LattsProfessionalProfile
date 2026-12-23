@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
       main.alt = btn.querySelector("img").alt;
       thumbs.forEach(function (t) { t.classList.remove("is-active"); });
       btn.classList.add("is-active");
+      main.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 });

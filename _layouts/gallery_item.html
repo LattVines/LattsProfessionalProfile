@@ -5,10 +5,10 @@ scripts: [/assets/js/gallery-item.js]
 <header class="content-header">
   <h1 class="page-title"><a href="{{ '/gallery/' | relative_url }}">&lt;.. Gallery</a></h1>
 </header>
-<figure class="item-figure">
-  <img id="item-main-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
-</figure>
 <div class="scroll-area" tabindex="0">
+  <figure class="item-figure">
+    <img id="item-main-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
+  </figure>
   <h2 class="item-title">{{ page.title }}</h2>
   <div class="item-text">
     {{ content }}
