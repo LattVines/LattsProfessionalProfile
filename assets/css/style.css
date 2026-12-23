@@ -101,7 +101,7 @@ a { color: inherit; }
   justify-content: flex-start;
 }
 /* Same width/offset as the profile image so the contact block centers under it */
-.sidebar .contact--stacked { width: var(--profile-size); margin-left: -14px; gap: 10px; }
+.sidebar .contact--stacked { width: var(--profile-size); margin-left: -4px; gap: 10px; }
 .sidebar .contact-label { font-size: var(--contact-font); }
 .sidebar .contact-btn {
   font-size: var(--contact-font);
